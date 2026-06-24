@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EOQ Cost Curves and Sensitivity Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Financial Management · Working Capital</p>
+        <h1>EOQ Cost Curves and Sensitivity Analysis</h1>
+        <p class="subtitle">Explore how demand, ordering cost, and holding cost change the optimal order quantity.</p>
+      </div>
+      <button id="resetBtn" class="secondary-btn" type="button">Reset base case</button>
+    </header>
+
+    <section class="grid-layout">
+      <aside class="control-panel" aria-label="Model controls">
+        <h2>Model inputs</h2>
+
+        <label class="control-group" for="demandInput">
+          <span>Annual demand (D)</span>
+          <output id="demandOutput">405,000 units</output>
+          <input id="demandInput" type="range" min="200000" max="600000" step="5000" value="405000" />
+        </label>
+
+        <label class="control-group" for="orderCostInput">
+          <span>Ordering cost per order (S)</span>
+          <output id="orderCostOutput">COP 4,000,000</output>
+          <input id="orderCostInput" type="range" min="1000000" max="8000000" step="100000" value="4000000" />
+        </label>
+
+        <label class="control-group" for="holdingCostInput">
+          <span>Annual holding cost per unit (H)</span>
+          <output id="holdingCostOutput">COP 3,600</output>
+          <input id="holdingCostInput" type="range" min="1000" max="6000" step="100" value="3600" />
+        </label>
+
+        <label class="control-group" for="currentQInput">
+          <span>Current order quantity</span>
+          <output id="currentQOutput">45,000 units</output>
+          <input id="currentQInput" type="range" min="5000" max="80000" step="100" value="45000" />
+        </label>
+
+        <div class="formula-card">
+          <span>EOQ formula</span>
+          <strong>Q* = √(2DS / H)</strong>
+        </div>
+
+        <div class="insight-card" id="dynamicInsight" aria-live="polite"></div>
+      </aside>
+
+      <section class="chart-panel">
+        <div class="metrics-grid" aria-label="Calculated outputs">
+          <article class="metric-card accent">
+            <span>EOQ</span>
+            <strong id="eoqMetric">30,000 units</strong>
+          </article>
+          <article class="metric-card">
+            <span>Orders per year</span>
+            <strong id="ordersMetric">13.50</strong>
+          </article>
+          <article class="metric-card">
+            <span>Average inventory</span>
+            <strong id="avgInventoryMetric">15,000 units</strong>
+          </article>
+          <article class="metric-card">
+            <span>Total relevant cost at EOQ</span>
+            <strong id="totalCostMetric">COP 108,000,000</strong>
+          </article>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h2>Annual inventory cost curves</h2>
+              <p>Move the sliders to test the sensitivity of the optimal quantity.</p>
+            </div>
+            <div class="legend" aria-label="Chart legend">
+              <span><i class="swatch ordering"></i>Ordering cost</span>
+              <span><i class="swatch holding"></i>Holding cost</span>
+              <span><i class="swatch total"></i>Total relevant cost</span>
+            </div>
+          </div>
+
+          <div class="svg-wrap">
+            <svg id="costChart" viewBox="0 0 920 520" role="img" aria-labelledby="chartTitle chartDesc">
+              <title id="chartTitle">EOQ annual cost curves</title>
+              <desc id="chartDesc">Ordering cost decreases as order quantity rises, holding cost increases, and total relevant cost reaches its minimum at the EOQ.</desc>
+            </svg>
+          </div>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="comparison-card">
+            <h3>Current policy</h3>
+            <dl>
+              <div><dt>Order quantity</dt><dd id="currentQValue">45,000 units</dd></div>
+              <div><dt>Ordering cost</dt><dd id="currentOrderingCost">COP 36,000,000</dd></div>
+              <div><dt>Holding cost</dt><dd id="currentHoldingCost">COP 81,000,000</dd></div>
+              <div><dt>Total relevant cost</dt><dd id="currentTotalCost">COP 117,000,000</dd></div>
+            </dl>
+          </article>
+
+          <article class="comparison-card highlight">
+            <h3>EOQ policy</h3>
+            <dl>
+              <div><dt>Order quantity</dt><dd id="eoqQValue">30,000 units</dd></div>
+              <div><dt>Ordering cost</dt><dd id="eoqOrderingCost">COP 54,000,000</dd></div>
+              <div><dt>Holding cost</dt><dd id="eoqHoldingCost">COP 54,000,000</dd></div>
+              <div><dt>Total relevant cost</dt><dd id="eoqTotalCost">COP 108,000,000</dd></div>
+            </dl>
+          </article>
+
+          <article class="comparison-card saving">
+            <h3>Estimated annual saving</h3>
+            <strong id="savingValue">COP 9,000,000</strong>
+            <p id="savingText">The EOQ policy lowers total relevant cost compared with the current order quantity.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="learning-panel">
+      <h2>Explore and explain</h2>
+      <div class="question-grid">
+        <article><span>1</span><p>What happens to the EOQ when annual demand increases?</p></article>
+        <article><span>2</span><p>What happens when ordering cost becomes higher?</p></article>
+        <article><span>3</span><p>What happens when holding cost rises?</p></article>
+        <article><span>4</span><p>Why is total relevant cost minimized where ordering and holding costs are balanced?</p></article>
+      </div>
+      <p class="takeaway"><strong>Key takeaway:</strong> The EOQ balances the cost of ordering too frequently with the cost of holding too much inventory.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -24,7 +24,7 @@ Interactive static web application for a Financial Management course.
 
 ```html
 <iframe
-  src="https://YOUR-USERNAME.github.io/eoq-simulator/"
+  src="https://github.com/adrcano/eoq-simulator/"
   width="100%"
   height="850"
   style="border:0;"
